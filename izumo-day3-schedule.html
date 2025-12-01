@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出雲旅行 3日目 - 出雲大社＆世界遺産温泉津温泉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            padding: 20px 0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .date {
+            font-size: 16px;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+        
+        .timeline {
+            padding: 20px;
+        }
+        
+        .time-block {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 25px;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .time-block::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            bottom: -25px;
+            width: 3px;
+            background: linear-gradient(to bottom, #56ab2f, #a8e063, #c5e89f);
+            border-radius: 2px;
+            opacity: 0.6;
+        }
+        
+        .time-block:last-child::before {
+            display: none;
+        }
+        
+        .time-icon {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 4px 10px rgba(86, 171, 47, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .time-block:hover .time-icon {
+            transform: rotate(360deg) scale(1.1);
+            box-shadow: 0 6px 16px rgba(86, 171, 47, 0.6);
+        }
+        
+        .time {
+            display: inline-block;
+            background: #f8f9fa;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 10px;
+        }
+        
+        .card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(86, 171, 47, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(86, 171, 47, 0.25);
+            border-color: #56ab2f;
+        }
+        
+        .card:hover::after {
+            left: 100%;
+        }
+        
+        .card h3 {
+            color: #56ab2f;
+            font-size: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover h3 {
+            transform: translateX(5px);
+        }
+        
+        .subtitle {
+            font-size: 14px;
+            color: #6c757d;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .description {
+            color: #495057;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+        
+        .highlight {
+            background: linear-gradient(transparent 60%, #ffd93d 60%);
+            font-weight: bold;
+            padding: 0 2px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+        
+        .drive {
+            text-align: center;
+            padding: 15px 0;
+            color: #6c757d;
+            font-size: 14px;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .drive:before {
+            content: '🚗';
+            margin-right: 8px;
+        }
+        
+        .address {
+            display: block;
+            margin-top: 12px;
+            padding: 10px;
+            background: #f1f8f4;
+            border-radius: 8px;
+            color: #56ab2f;
+            text-decoration: none;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        
+        .address:hover {
+            background: #e8f5e9;
+        }
+        
+        .info {
+            margin-top: 12px;
+            padding: 12px;
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        
+        .info-item {
+            margin: 6px 0;
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        .power-spot {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            color: #2d3436;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        .power-spot::before {
+            content: '✨ ';
+        }
+        
+        .warning {
+            background: #ffe5e5;
+            border-left: 4px solid #ff6b6b;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-size: 13px;
+            color: #c92a2a;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 25px 20px;
+            background: #f8f9fa;
+            color: #6c757d;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        
+        .onsen-info {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+        
+        .onsen-info strong {
+            color: #1565c0;
+        }
+        
+        .hotel {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+        
+        .spot {
+            background: linear-gradient(to right, #ffffff 0%, #f8f9ff 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⛩️ 出雲大社参拝＆世界遺産温泉の旅 ♨️</h1>
+            <div class="date">3日目(最終日) 出雲大社→温泉津温泉→米子空港</div>
+        </div>
+        
+        <div class="timeline">
+            <!-- 玉造温泉出発 -->
+            <div class="time-block">
+                <div class="time-icon">♨️</div>
+                <span class="time">9:00</span>
+                <div class="card">
+                    <h3>玉造温泉 出発</h3>
+                    <div class="description">
+                        朝風呂でリフレッシュして、出雲大社へ!🙏
+                    </div>
+                </div>
+            </div>
+            
+            <div class="drive">移動 40分</div>
+            
+            <!-- 出雲大社 -->
+            <div class="time-block spot">
+                <div class="time-icon">⛩️</div>
+                <span class="time">10:00 - 11:30</span>
+                <div class="card">
+                    <h3>出雲大社 参拝 <span class="badge">縁結びの聖地</span></h3>
+                    <div class="subtitle">日本一の縁結びパワースポット</div>
+                    <div class="power-spot">
+                        「二礼四拍手一礼」の特別な参拝作法!稲佐の浜の砂を持参して素鵞社の御砂と交換✨
+                    </div>
+                    <div class="description">
+                        <strong>おすすめ参拝ルート:</strong><br>
+                        ①稲佐の浜で砂を採取(前日に訪問済み)<br>
+                        ②勢溜の大鳥居から参道へ<br>
+                        ③祓社で心身を清める<br>
+                        ④拝殿・本殿で参拝(二礼四拍手一礼)<br>
+                        ⑤素鵞社で砂を納めて御砂をいただく<br>
+                        ⑥神楽殿の大注連縄を見学<br>
+                        <br>
+                        <span class="highlight">主祭神:</span> 大国主大神(おおくにぬしのおおかみ)<br>
+                        <span class="highlight">ご利益:</span> 縁結び、夫婦円満、子宝、商売繁盛、五穀豊穣
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=島根県出雲市大社町杵築東195" class="address" target="_blank">
+                        〒699-0701 島根県出雲市大社町杵築東195
+                    </a>
+                    <div class="info">
+                        <div class="info-item">⏰ 参拝時間: 6:00-20:00(年中無休)</div>
+                        <div class="info-item">🅿️ 駐車場: 出雲大社大駐車場(無料・385台)がおすすめ</div>
+                        <div class="info-item">📍 <a href="https://izumo-kankou.gr.jp/13218" target="_blank" style="color: #667eea; text-decoration: underline;">駐車場詳細MAP</a></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="drive">移動 20分</div>
+            
+            <!-- GARB CLIFF TERRACE ランチ -->
+            <div class="time-block spot">
+                <div class="time-icon">🍽️</div>
+                <span class="time">12:00 - 13:30</span>
+                <div class="card">
+                    <h3>GARB CLIFF TERRACE IZUMO <span class="badge">絶景ランチ</span></h3>
+                    <div class="subtitle">日本海を一望できる断崖絶壁のレストラン</div>
+                    <div class="power-spot">
+                        出雲大社から車で19分!オーシャンビューのテラスで絶景ランチ🌊✨
+                    </div>
+                    <div class="description">
+                        2023年5月オープンの絶景レストラン&カフェ!<br>
+                        くにびき海岸道路沿いの断崖に建つ、日本海を一望できる最高のロケーション🏖️<br>
+                        <br>
+                        <span class="highlight">特徴:</span> 島根の地元食材を使った薪火料理<br>
+                        <span class="highlight">座席:</span> オーシャンビューのカウンター席・テラス席<br>
+                        <span class="highlight">雰囲気:</span> おしゃれでフォトジェニック!SNS映え抜群📸<br>
+                        <br>
+                        <strong>おすすめランチメニュー:</strong><br>
+                        🔥 <strong>出雲を味わうランチコース</strong> 4,200円(予約限定)<br>
+                        🔥 <strong>シーズナルコース</strong> 4,800円(当日OK)<br>
+                        🍽️ <strong>マンスリープレートランチ</strong> 1,800円(カジュアル)<br>
+                        <br>
+                        💡 窓際の席から見える日本海は圧巻!ゆっくり食事を楽しめます✨
+                    </div>
+                    
+                    <div class="onsen-info">
+                        <strong>【営業時間】</strong><br>
+                        ランチ: 11:00〜15:00 (L.O.14:30 ※土日祝)<br>
+                        <br>
+                        <strong>【予約】</strong><br>
+                        📞 050-3159-3298(予約推奨)<br>
+                        絶景席は人気なので事前予約がおすすめ!<br>
+                        <br>
+                        <strong>【定休日】</strong> 無休
+                    </div>
+                    
+                    <a href="https://www.google.com/maps/search/?api=1&query=島根県出雲市多伎町久村1870" class="address" target="_blank">
+                        〒699-0901 島根県出雲市多伎町久村1870
+                    </a>
+                    
+                    <div class="info">
+                        <div class="info-item">🌐 <a href="https://garb-cliffterrace.jp/" target="_blank" style="color: #667eea;">公式サイト</a></div>
+                        <div class="info-item">🚗 出雲大社から車で19分</div>
+                        <div class="info-item">🅿️ 駐車場200台完備</div>
+                        <div class="info-item">🐶 テラス席はペット同伴OK</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="drive">移動 1時間10分</div>
+            
+            <!-- 温泉津温泉 -->
+            <div class="time-block spot">
+                <div class="time-icon">♨️</div>
+                <span class="time">14:40 - 17:30</span>
+                <div class="card">
+                    <h3>温泉津温泉 薬師湯 <span class="badge">世界遺産</span></h3>
+                    <div class="subtitle">石見銀山世界遺産の温泉・オール5評価の名湯</div>
+                    <div class="power-spot">
+                        日本温泉協会の天然温泉審査で最高評価「オール5」獲得!山陰唯一!
+                    </div>
+                    <div class="description">
+                        約1,300年の歴史を持つ世界遺産の温泉♨️<br>
+                        大正時代の木造建築がレトロで超フォトジェニック!📸<br>
+                        <strong>たっぷり2時間50分滞在でゆっくり楽しめます!</strong><br>
+                        <br>
+                        <span class="highlight">泉質:</span> ナトリウム・カルシウム-塩化物泉<br>
+                        <span class="highlight">特徴:</span> 源泉100%かけ流し・自然湧出<br>
+                        <span class="highlight">効能:</span> 万病に効くと評判!生活習慣病、神経痛、筋肉痛、美肌効果<br>
+                        <span class="highlight">別名:</span> 「生きている温泉」「七変化する温泉」「ダブル美肌の湯」<br>
+                        <br>
+                        💡 <strong>おすすめの過ごし方:</strong><br>
+                        ① 薬師湯でゆっくり入浴(1時間)<br>
+                        ② 2階ラウンジ・3階屋上ガーデンテラスでコーヒー(無料)☕<br>
+                        ③ レトロな温泉街をのんびり散策🚶<br>
+                        ④ 震湯カフェで奉行飯(1,000円)やスイーツ🍰<br>
+                        ⑤ 国の重要伝統的建造物群保存地区の町並みを撮影📸
+                    </div>
+                    
+                    <div class="onsen-info">
+                        <strong>【営業時間】</strong><br>
+                        土・日・祝: 6:00〜21:00<br>
+                        月〜金: 8:00〜21:00<br>
+                        <br>
+                        <strong>【入浴料】</strong><br>
+                        大人: 600円 / 子供: 300円<br>
+                        貸切風呂(40分): 大人1,000円〜<br>
+                        <br>
+                        <strong>【定休日】</strong> なし
+                    </div>
+                    
+                    <a href="https://www.google.com/maps/search/?api=1&query=島根県大田市温泉津町温泉津7" class="address" target="_blank">
+                        〒699-2501 島根県大田市温泉津町温泉津7
+                    </a>
+                    
+                    <div class="info">
+                        <div class="info-item">🌐 <a href="https://www.yunotsu.com/" target="_blank" style="color: #667eea;">公式サイト</a></div>
+                        <div class="info-item">🅿️ 駐車場あり(10台/無料)</div>
+                        <div class="info-item">☕ 隣接する「震湯カフェ内蔵丞」で奉行飯(1,000円)も楽しめます</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="drive">移動 1時間30分</div>
+            
+            <!-- 米子空港到着 -->
+            <div class="time-block">
+                <div class="time-icon">✈️</div>
+                <span class="time">19:00</span>
+                <div class="card">
+                    <h3>米子空港 到着</h3>
+                    <div class="description">
+                        フライトは20:05なので、約1時間の余裕あり!<br>
+                        レンタカー返却＆搭乗手続きをスムーズに✨
+                    </div>
+                    <div class="warning">
+                        ⚠️ レンタカー返却を忘れずに!<br>
+                        フライト2時間前(18:05)までには搭乗手続きを!
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 米子空港出発 -->
+            <div class="time-block">
+                <div class="time-icon">✈️</div>
+                <span class="time">20:05</span>
+                <div class="card">
+                    <h3>米子空港 出発</h3>
+                    <div class="description">
+                        出雲2泊3日の旅、お疲れ様でした!🙏✨<br>
+                        また出雲に戻ってきてくださいね!
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            縁結びの出雲大社と世界遺産の温泉、最高の思い出になりますように!🙏♨️<br>
+            また出雲でお会いしましょう!✨
+        </div>
+    </div>
+</body>
+</html>

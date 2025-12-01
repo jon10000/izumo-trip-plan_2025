@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出雲パワースポット巡り 1日目</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header .date {
+            font-size: 16px;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+        
+        .timeline {
+            padding: 20px;
+        }
+        
+        .time-block {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 30px;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .time-block::before {
+            content: '';
+            position: absolute;
+            left: 18px;
+            top: 35px;
+            bottom: -30px;
+            width: 3px;
+            background: linear-gradient(to bottom, #ff6b6b, #ff8e53, #ffb347);
+            border-radius: 2px;
+            opacity: 0.6;
+        }
+        
+        .time-block:last-child::before {
+            display: none;
+        }
+        
+        .time-icon {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .time-block:hover .time-icon {
+            transform: rotate(360deg) scale(1.1);
+            box-shadow: 0 6px 16px rgba(255, 107, 107, 0.6);
+        }
+        
+        .shrine .time-icon {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+        }
+        
+        .food .time-icon {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+        }
+        
+        .spot .time-icon {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+        }
+        
+        .hotel .time-icon {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+        }
+        
+        .time {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid #f0f0f0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 107, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(255, 107, 107, 0.25);
+            border-color: #ff6b6b;
+        }
+        
+        .card:hover::after {
+            left: 100%;
+        }
+        
+        .card h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+        }
+        
+        .card:hover h3 {
+            color: #ff6b6b;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+        
+        .subtitle {
+            color: #ff6b6b;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+        
+        .benefits {
+            background: #fff5f5;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .benefits-title {
+            font-weight: bold;
+            color: #ff6b6b;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        
+        .benefits-list {
+            color: #555;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        
+        .info {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+        }
+        
+        .address {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            line-height: 1.6;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .address:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+        }
+        
+        .address::before {
+            content: '📍';
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        
+        .address::after {
+            content: '→';
+            margin-left: auto;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .drive {
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+        
+        .drive::before {
+            content: '🚗';
+            margin-right: 8px;
+        }
+        
+        .walk {
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+        
+        .walk::before {
+            content: '🚶';
+            margin-right: 8px;
+        }
+        
+        .highlight {
+            background: linear-gradient(transparent 60%, #fff59d 60%);
+            font-weight: bold;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+        }
+        
+        .power-spot {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            color: #2d3436;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        .power-spot::before {
+            content: '✨ ';
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⛩️ 出雲パワースポット巡り ⛩️</h1>
+            <div class="date">1日目 神々との出会いの旅</div>
+        </div>
+        
+        <div class="timeline">
+            <!-- 米子空港 -->
+            <div class="time-block">
+                <div class="time-icon">✈️</div>
+                <span class="time">8:20</span>
+                <div class="card">
+                    <h3>米子空港 到着</h3>
+                    <div class="description">
+                        いよいよ神話の国・出雲の旅がスタート!<br>
+                        レンタカーを借りて、えびす様の総本宮へ出発🚗
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=鳥取県米子市両三柳3083" class="address" target="_blank">
+                        〒683-0855 鳥取県米子市両三柳3083
+                    </a>
+                </div>
+            </div>
+            
+            <div class="drive">移動 20分</div>
+            
+            <!-- 美保神社 -->
+            <div class="time-block shrine">
+                <div class="time-icon">⛩️</div>
+                <span class="time">9:00 - 9:50</span>
+                <div class="card">
+                    <h3>美保神社 <span class="badge">えびす様総本宮</span></h3>
+                    <div class="subtitle">全国3,000社以上のえびす神社の総本宮</div>
+                    <div class="benefits">
+                        <div class="benefits-title">🎁 ご利益</div>
+                        <div class="benefits-list">商売繁盛・海上安全・大漁満足・音楽上達</div>
+                    </div>
+                    <div class="power-spot">
+                        境内に隠れた「幸運の亀」を探そう!
+                    </div>
+                    <div class="description">
+                        出雲大社と「えびすだいこく両参り」で超強力なご利益💪<br>
+                        楽器を奉納する珍しい伝統も!
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=島根県松江市美保関町美保関608" class="address" target="_blank">
+                        〒690-1501 島根県松江市美保関町美保関608
+                    </a>
+                    <div class="info">
+                        <div class="info-item">⏰ 参拝自由</div>
+                        <div class="info-item">🏛️ 授与所 8:30〜</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="walk">徒歩 5分</div>
+            
+            <!-- 青石畳通り -->
+            <div class="time-block spot">
+                <div class="time-icon">🌊</div>
+                <span class="time">9:55 - 10:10</span>
+                <div class="card">
+                    <h3>青石畳通り</h3>
+                    <div class="description">
+                        <span class="highlight">雨に濡れると青く光る</span>天然石の石畳✨<br>
+                        江戸時代の北前船で栄えた港町の風情を感じて
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=島根県松江市美保関町美保関" class="address" target="_blank">
+                        〒690-1501 島根県松江市美保関町美保関
+                    </a>
+                </div>
+            </div>
+            
+            <div class="drive">移動 20分</div>
+            
+            <!-- 水木しげるロード -->
+            <div class="time-block spot">
+                <div class="time-icon">👻</div>
+                <span class="time">10:30 - 12:00</span>
+                <div class="card">
+                    <h3>水木しげるロード <span class="badge">妖怪の聖地</span></h3>
+                    <div class="description">
+                        全長800m、<span class="highlight">177体の妖怪ブロンズ像</span>と記念撮影📸<br>
+                        ゲゲゲの鬼太郎の世界を満喫しよう!
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=鳥取県境港市大正町" class="address" target="_blank">
+                        〒684-0004 鳥取県境港市大正町
+                    </a>
+                    <div class="info">
+                        <div class="info-item">🌙 夜は22時までライトアップ</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="drive">移動 10分</div>
+            
+            <!-- ランチ -->
+            <div class="time-block food">
+                <div class="time-icon">🍽️</div>
+                <span class="time">12:10 - 13:10</span>
+                <div class="card">
+                    <h3>漁師小屋でランチ</h3>
+                    <div class="description">
+                        新鮮な海の幸をいただきます🐟<br>
+                        境港の美味しい海鮮料理に舌鼓!
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=鳥取県米子市大篠津町4711" class="address" target="_blank">
+                        〒683-0101 鳥取県米子市大篠津町4711
+                    </a>
+                </div>
+            </div>
+            
+            <div class="drive">移動 30分</div>
+            
+            <!-- 佐太神社 -->
+            <div class="time-block shrine">
+                <div class="time-icon">⛩️</div>
+                <span class="time">13:40 - 14:10</span>
+                <div class="card">
+                    <h3>佐太神社 <span class="badge">出雲国二宮</span></h3>
+                    <div class="subtitle">導きの神・猿田彦大神</div>
+                    <div class="benefits">
+                        <div class="benefits-title">🎁 ご利益</div>
+                        <div class="benefits-list">開運招福・悪縁切り・良縁結び・導き・交通安全</div>
+                    </div>
+                    <div class="power-spot">
+                        三殿並立の珍しい社殿(国重要文化財)は必見!
+                    </div>
+                    <div class="description">
+                        境外摂社「田中神社」は縁結びと縁切りの社が<span class="highlight">背中合わせ</span>という全国的にも珍しい神社⚡<br>
+                        イザナミの墓「母儀人基社」も
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=島根県松江市鹿島町佐陀宮内73" class="address" target="_blank">
+                        〒690-0331 島根県松江市鹿島町佐陀宮内73
+                    </a>
+                    <div class="info">
+                        <div class="info-item">⏰ 24時間参拝可</div>
+                        <div class="info-item">🏛️ 受付 8:30〜17:00</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="drive">移動 50分</div>
+            
+            <!-- 須我神社 -->
+            <div class="time-block shrine">
+                <div class="time-icon">⛩️</div>
+                <span class="time">15:00 - 15:50</span>
+                <div class="card">
+                    <h3>須我神社 <span class="badge">日本初之宮</span></h3>
+                    <div class="subtitle">和歌発祥の地・出雲国名発祥の地</div>
+                    <div class="benefits">
+                        <div class="benefits-title">🎁 ご利益</div>
+                        <div class="benefits-list">悪切り開運・良縁結び・子授け・五福授与</div>
+                    </div>
+                    <div class="power-spot">
+                        スサノオがヤマタノオロチ退治後、稲田姫と暮らした日本初の宮殿!
+                    </div>
+                    <div class="description">
+                        「八雲立つ 出雲八重垣...」<span class="highlight">日本最古の和歌</span>を詠んだ聖地📜<br>
+                        奥宮の夫婦岩(磐座)は最強の縁結びパワースポット💕<br>
+                        物事を始めるのに最適な開運神社!
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=島根県雲南市大東町須賀260" class="address" target="_blank">
+                        〒699-1205 島根県雲南市大東町須賀260
+                    </a>
+                    <div class="info">
+                        <div class="info-item">⏰ 8:30〜17:00</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="drive">移動 25分</div>
+            
+            <!-- 玉造温泉到着 -->
+            <div class="time-block">
+                <div class="time-icon">♨️</div>
+                <span class="time">16:15 - 18:00</span>
+                <div class="card">
+                    <h3>玉造温泉周辺散策</h3>
+                    <div class="description">
+                        美肌の湯として有名な玉造温泉街をぶらり散策🚶<br>
+                        川沿いの風情ある温泉街を楽しもう
+                    </div>
+                </div>
+            </div>
+            
+            <div class="walk">徒歩 5分</div>
+            
+            <!-- 玉作湯神社 -->
+            <div class="time-block shrine">
+                <div class="time-icon">⛩️</div>
+                <span class="time">18:00 - 18:30</span>
+                <div class="card">
+                    <h3>玉作湯神社 <span class="badge">願い石パワースポット</span></h3>
+                    <div class="benefits">
+                        <div class="benefits-title">🎁 ご利益</div>
+                        <div class="benefits-list">縁結び・願い事成就・美肌祈願</div>
+                    </div>
+                    <div class="power-spot">
+                        「願い石」に「叶い石」を触れさせて願うと叶う!
+                    </div>
+                    <div class="description">
+                        社務所で<span class="highlight">叶い石セット(600円)</span>を授かり、境内の「願い石」にそっと触れさせて願い事を💫<br>
+                        世界に一つだけのお守りが完成!<br>
+                        赤い「宮橋(恋叶い橋)」も写真スポット📷
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=島根県松江市玉湯町玉造508" class="address" target="_blank">
+                        〒699-0201 島根県松江市玉湯町玉造508
+                    </a>
+                    <div class="info">
+                        <div class="info-item">⏰ 参拝自由</div>
+                        <div class="info-item">🏛️ 社務所 平日9:00〜12:00、13:00〜17:00</div>
+                        <div class="info-item">🏛️ 土日祝8:30〜17:00</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="walk">徒歩 5分</div>
+            
+            <!-- 宿到着 -->
+            <div class="time-block hotel">
+                <div class="time-icon">🏨</div>
+                <span class="time">18:35</span>
+                <div class="card">
+                    <h3>玉造温泉 千代の湯 チェックイン</h3>
+                    <div class="description">
+                        お疲れ様でした!<br>
+                        美肌の湯でゆっくり癒されましょう♨️✨
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=島根県松江市玉湯町玉造1215-2" class="address" target="_blank">
+                        〒699-0201 島根県松江市玉湯町玉造1215-2
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            神々に導かれる素敵な旅になりますように🙏<br>
+            明日も楽しみましょう!
+        </div>
+    </div>
+</body>
+</html>

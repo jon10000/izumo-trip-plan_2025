@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出雲2泊3日 完全ガイド</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 0;
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            animation: gradientShift 15s ease infinite;
+            background-size: 200% 200%;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            animation: slideDown 0.6s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header h1 {
+            font-size: 26px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            font-weight: bold;
+            line-height: 1.4;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .trip-date {
+            font-size: 15px;
+            color: #6c757d;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .trip-summary {
+            font-size: 14px;
+            color: #495057;
+            line-height: 1.8;
+            margin-top: 12px;
+            padding: 14px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        
+        .day-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        
+        .day-card {
+            background: white;
+            border-radius: 18px;
+            padding: 22px 18px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+            animation: cardSlideIn 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .day-card:nth-child(1) { animation-delay: 0.1s; }
+        .day-card:nth-child(2) { animation-delay: 0.2s; }
+        .day-card:nth-child(3) { animation-delay: 0.3s; }
+        
+        @keyframes cardSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: height 0.3s ease;
+        }
+        
+        .day-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+        }
+        
+        .day-card:hover::before {
+            height: 8px;
+        }
+        
+        .day-card:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .day-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .day-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: #2d3436;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        
+        .arrow {
+            font-size: 20px;
+            color: #667eea;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: transform 0.3s ease;
+        }
+        
+        .day-card:hover .arrow {
+            transform: translateX(5px);
+            animation: bounce 0.6s ease infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateX(5px); }
+            50% { transform: translateX(10px); }
+        }
+        
+        .day-description {
+            font-size: 13px;
+            color: #6c757d;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        
+        .day-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        
+        .highlight-tag {
+            background: #e7f1ff;
+            color: #667eea;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .day-card:hover .highlight-tag {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.2);
+        }
+        
+        .highlight-tag:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.1) translateY(-2px);
+        }
+        
+        .info-box {
+            background: white;
+            border-radius: 18px;
+            padding: 20px 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+            transition: all 0.3s ease;
+        }
+        
+        .info-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .info-box:nth-of-type(1) { animation-delay: 0.4s; }
+        .info-box:nth-of-type(2) { animation-delay: 0.5s; }
+        .info-box:nth-of-type(3) { animation-delay: 0.6s; }
+        
+        .info-box h3 {
+            color: #667eea;
+            font-size: 17px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: bold;
+        }
+        
+        .info-item {
+            padding: 11px 0;
+            border-bottom: 1px dashed #e9ecef;
+            color: #495057;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-item strong {
+            color: #2d3436;
+            font-weight: 600;
+        }
+        
+        .footer {
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 13px;
+            line-height: 1.8;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+        
+        .footer-emoji {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        /* スマホ最適化 */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 24px 16px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .day-card {
+                padding: 18px 16px;
+            }
+            
+            .day-title {
+                font-size: 16px;
+            }
+            
+            .day-description {
+                font-size: 13px;
+            }
+        }
+        
+        /* 大きい画面でも見やすく */
+        @media (min-width: 768px) {
+            .header h1 {
+                font-size: 30px;
+            }
+            
+            .day-title {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⛩️ 出雲2泊3日の旅 ⛩️</h1>
+            <div class="trip-date">📅 完全版スケジュール</div>
+            <div class="trip-summary">
+                縁結びの聖地・出雲大社を中心に、<br>
+                八重垣神社、熊野大社、日御碕神社、温泉津温泉など<br>
+                島根の魅力を詰め込んだ2泊3日の旅!✨<br>
+                各日程をタップして詳細スケジュールをチェック!
+            </div>
+        </div>
+        
+        <div class="day-cards">
+            <!-- 1日目 -->
+            <a href="izumo-day1-schedule.html" class="day-card">
+                <div class="day-number">DAY 1</div>
+                <div class="day-title">
+                    <span>✈️ 米子空港→玉造温泉→松江城</span>
+                    <span class="arrow">→</span>
+                </div>
+                <div class="day-description">
+                    米子空港から玉造温泉へ!チェックイン後、松江城・カラコロ工房・宍道湖夕日スポットを巡ります。玉造温泉街で温泉グルメも満喫!
+                </div>
+                <div class="day-highlights">
+                    <span class="highlight-tag">🏯 松江城</span>
+                    <span class="highlight-tag">🌅 宍道湖夕日</span>
+                    <span class="highlight-tag">♨️ 玉造温泉</span>
+                    <span class="highlight-tag">🎨 カラコロ工房</span>
+                </div>
+            </a>
+            
+            <!-- 2日目 -->
+            <a href="izumo-day2-schedule.html" class="day-card">
+                <div class="day-number">DAY 2</div>
+                <div class="day-title">
+                    <span>⛩️ 神社巡り→日御碕→出雲大社→稲佐の浜</span>
+                    <span class="arrow">→</span>
+                </div>
+                <div class="day-description">
+                    八重垣神社の鏡の池縁占い、熊野大社、日御碕神社・灯台を巡り、花房で海鮮ランチ!出雲大社周辺で食べ歩き、稲佐の浜で絶景を堪能!
+                </div>
+                <div class="day-highlights">
+                    <span class="highlight-tag">💕 八重垣神社</span>
+                    <span class="highlight-tag">🔥 熊野大社</span>
+                    <span class="highlight-tag">🌊 日御碕</span>
+                    <span class="highlight-tag">⛩️ 出雲大社</span>
+                    <span class="highlight-tag">🏖️ 稲佐の浜</span>
+                    <span class="highlight-tag">☕ 大社珈琲</span>
+                </div>
+            </a>
+            
+            <!-- 3日目 -->
+            <a href="izumo-day3-schedule.html" class="day-card">
+                <div class="day-number">DAY 3</div>
+                <div class="day-title">
+                    <span>⛩️ 出雲大社→GARB→温泉津温泉→米子空港</span>
+                    <span class="arrow">→</span>
+                </div>
+                <div class="day-description">
+                    出雲大社で正式参拝、GARBで日本海を眺めながら絶景ランチ!世界遺産・温泉津温泉でゆっくり温泉&温泉街散策を楽しんで米子空港へ!
+                </div>
+                <div class="day-highlights">
+                    <span class="highlight-tag">🙏 出雲大社参拝</span>
+                    <span class="highlight-tag">🍽️ GARB絶景ランチ</span>
+                    <span class="highlight-tag">♨️ 温泉津温泉</span>
+                    <span class="highlight-tag">🏛️ 世界遺産</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="info-box">
+            <h3>📋 旅のポイント</h3>
+            <div class="info-item">
+                <strong>🚗 移動手段:</strong> レンタカー利用<br>
+                各スポット間の移動時間・駐車場情報も完備!
+            </div>
+            <div class="info-item">
+                <strong>♨️ 宿泊:</strong> 玉造温泉 2泊<br>
+                美肌の湯として有名な玉造温泉でゆっくり疲れを癒します
+            </div>
+            <div class="info-item">
+                <strong>⛩️ 参拝神社:</strong> 出雲大社、八重垣神社、熊野大社、日御碕神社<br>
+                各神社の参拝作法・ご利益情報も詳しく解説!
+            </div>
+            <div class="info-item">
+                <strong>🍽️ グルメ:</strong> のどぐろ、ふぐ、海鮮丼、出雲そば、縁結びスイーツ<br>
+                島根の特産品を存分に味わえます!
+            </div>
+            <div class="info-item">
+                <strong>🗺️ 特徴:</strong> 全スケジュールにGoogleマップリンク付き<br>
+                スマホでタップするだけでナビ起動!迷わず観光できます
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <h3>⏰ 時間があったら行きたいスポット</h3>
+            <div class="info-item">
+                <strong>☕ カフェ&ビストロ あん</strong><br>
+                玉造温泉街の隠れ家カフェ。レトロモダンな空間で本格フレンチが楽しめます。<br>
+                自家製ケーキやランチも人気!<br>
+                <a href="https://www.sakaneya.jp/ann.html" target="_blank" style="color: #667eea; text-decoration: none; font-size: 12px;">
+                    🔗 公式サイトで詳細を見る →
+                </a>
+            </div>
+            <div class="info-item">
+                <strong>🍰 境港カヌレ</strong><br>
+                境港の人気スイーツ店。外はカリッと中はもっちりの本格フランス菓子カヌレが絶品!<br>
+                米子空港近くなので、帰る前のお土産にもおすすめ。<br>
+                <a href="https://tabelog.com/tottori/A3103/A310301/31005700/" target="_blank" style="color: #667eea; text-decoration: none; font-size: 12px;">
+                    🔗 食べログで口コミを見る →
+                </a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-emoji">🙏✨</div>
+            素敵な出雲旅行になりますように!<br>
+            良縁に恵まれますように!<br>
+            <br>
+            各日程をタップして詳細スケジュールをご覧ください📱
+        </div>
+    </div>
+</body>
+</html>
